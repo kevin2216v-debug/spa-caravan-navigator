@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": "SPA Caravan Navigator",
+  "discoverable": false,
+  "apps": [
+    {
+      "id": "0x000000EA",
+      "name": "Caravan Navigator",
+      "version": "0.1.0",
+      "versionCode": 100,
+      "summary": "Gespann-Routenplaner mit HERE, Kartenansicht und Fahrzeugprofil. Testversion im Stand.",
+      "author": "SPA Caravan Lab",
+      "url": "packages/0x000000EA-0.1.0.zip",
+      "size": 49864,
+      "sha256": "ef49eb45f52ace916c9df7b45d3163b04e0c17ecea7d63933aac1030a2b2342f",
+      "ihu": [
+        "3.2"
+      ]
+    }
+  ]
+}
