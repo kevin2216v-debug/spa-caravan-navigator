@@ -1,11 +1,19 @@
 # Caravan Navigator – SPA / Sensus IHU 3.2
-Version 0.1.0 · Paket-ID 0x000000EA · private, nichtkommerzielle Test-App
+Version 0.2.0 · Paket-ID 0x000000EA · private, nichtkommerzielle Test-App
 
 Eigenständige native ARM/WinCE-App für das Sensus-Hochformat. Kein Android Auto,
 keine zusätzliche Hardware, kein Hintergrunddienst und keine Änderung einer
 Volvo-Firmware, Kamera, CAN- oder Diagnosefunktion.
 
-## Das ist Version 0.1
+## Neu in Version 0.2.0 – GPS als Startpunkt
+- Nativer, ausschließlich lesender GNSS-Empfangstest im Stand, maximal 15 Sekunden und einmal pro App-Start. Die in Signal Explorer am Fahrzeug bestätigte Koordinatenumrechnung (Längengrad und Breitengrad jeweils durch 3.600.000) wird übernommen.
+- Nur eine frische, plausible Stichprobe mit erfolgreichem Stop und Abmeldung wird als Startpunkt angeboten. Rohwerte für Satelliten und GPS-Zeit sind keine bestätigte Fix-Qualität.
+- GPS als Start → GPS-Position abrufen → Position mit eigener Standortanzeige abgleichen → Position stimmt. Die Bestätigung ist innerhalb von 60 Sekunden erforderlich. Danach ist der Startpunkt eine statische Momentaufnahme.
+- Für den GPS-Test selbst ist kein Internet erforderlich; erst bei bewusst gestarteter Online-Routenberechnung wird der bestätigte Startpunkt an HERE übertragen. Keine GPS-Protokollierung.
+- Beim Verlassen der Stand-/HMI-Freigabe wird der GPS-Startpunkt verworfen. Keine Live-Navigation, kein GPS-Tacho, keine automatische Routenänderung.
+- Unveränderte Paket-ID 0x000000EA; bestehendes Repository aktualisieren. Version 0.1.0 bleibt im Index verfügbar.
+
+## Bestehende Funktionen
 - Routenplanung für **Pkw mit einem Anhänger** über HERE Routing API v8
   (transportMode=car, vehicle[trailerCount]=1). Start und Ziel über
   HERE Geocoding suchen und einen Treffer bewusst auswählen.
@@ -30,8 +38,7 @@ Volvo-Firmware, Kamera, CAN- oder Diagnosefunktion.
 - Abbiegeliste zur Streckenvorbereitung (keine Echtzeitführung).
 - Offline-Demo ohne Schlüssel, ohne Internet; Daten und Linie sind fiktiv.
 - Eingabefelder und eigene Touch-Tastatur mit Groß-/Kleinschreibung.
-  Kein Schlüssel eingebettet, kein Zugriff auf Fahrzeugstandort oder
-  persönliches Konto. Start/Ziel, Gespannwerte und Karte werden bei der
+  Kein Schlüssel eingebettet, kein Zugriff auf ein persönliches Konto. Start/Ziel, Gespannwerte und Karte werden bei der
   jeweiligen Anfrage an HERE übertragen. Der Schlüssel bleibt für die
   laufende App-Sitzung im RAM, wird nicht ins Repo geschrieben. OS-/Netzwerk-
   Caches sind außerhalb der Kontrolle der App. Nicht im öffentlichen GitHub-Repo
@@ -41,36 +48,17 @@ Volvo-Firmware, Kamera, CAN- oder Diagnosefunktion.
 Der manuelle Startdialog prüft keine Fahrstufe oder Geschwindigkeit. Beim
 Verlust der HMI-Freigabe/Qt-Fokus werden Eingaben gesperrt, laufende
 JSON-Anfragen abgebrochen und die Stand-Bestätigung zurückgesetzt.
-Dies ist keine geprüfte Navigation. Es gibt noch keine Fahrzeug-GPS-Position,
-keine Sprachanweisungen, kein automatisches Neuberechnen oder Gespannerkennen.
+Dies ist keine geprüfte Navigation. Es gibt keine Sprachanweisungen, kein automatisches Neuberechnen oder Gespannerkennen. HERE-Gespannparameter garantieren keine Erkennung sämtlicher Anhängerbeschränkungen.
 Kartendaten und Einschränkungen können fehlen oder falsch sein; tatsächliche
 Verkehrsschilder und Durchfahrtbeschränkungen sind ausschlaggebend.
 Die App umgeht keine Fahrverriegelungen. Keine Nutzung während der Fahrt.
 
-## Installation als neues Homebrew-Repository (empfohlen)
-1. Dieses äußere ZIP entpacken; ein neues GitHub-Repository
-   z. B. `spa-caravan-navigator` anlegen (aus dem Sensus erreichbar).
-2. Im Hauptverzeichnis dieses Repos die entpackte `spappstore.json`
-   sowie den Ordner `packages/` mit `0x000000EA-0.1.0.zip` hochladen.
-   Das innere ZIP nicht entpacken oder neu packen. README, Lizenzdateien
-   und Quellcode optional mit hochladen; Lizenzbedingungen beachten.
-3. Homebrew → Repositories → Add repository →
-   `DEIN-GITHUB-NAME/spa-caravan-navigator` → Refresh.
-4. Überprüfen: Caravan Navigator 0.1.0, IHU 3.2, Paket-ID 0x000000EA.
-   Die ID wurde bewusst von bisherigen E7/E8/E9 unterschieden, aber nicht
-   gegen sämtliche installierten oder fremden Repositories geprüft.
-   Bei Kollision keinesfalls installieren.
-5. Installieren, im Sensus-Appmenü öffnen, Vollbild auswählen und nur im
-   sicher abgestellten Fahrzeug die Freigabe bestätigen.
-6. Zunächst "Offline-Demo" testen (auch ohne Hotspot), Profil und
-   Touch-Tastatur prüfen. Bei Problemen nicht erneut starten. Sofern die
-   IHU normal bedienbar bleibt, über Homebrew deinstallieren.
-
-Das vorhandene R-Design-Repository bleibt unangetastet. Möchtest du alles im
-gleichen Repo bündeln, kopiere nur das innere App-ZIP in dessen `packages/`
-und füge den einzelnen App-Eintrag aus der beiliegenden Indexdatei zur **bestehenden**
-apps-Liste hinzu. Bestehende Indexdatei nicht ersetzen. Vor Veröffentlichung
-ID-Kollisionen prüfen und vorhandenen Index sichern.
+## Update und Testinstallation
+1. Im Homebrew Store das bestehende Repository `kevin2216v-debug/spa-caravan-navigator` aktualisieren (Refresh).
+2. Caravan Navigator 0.2.0 (IHU 3.2, Paket-ID 0x000000EA) auswählen und aktualisieren.
+3. Im sicher abgestellten Fahrzeug öffnen, HMI-Freigabe bestätigen und zunächst Offline-Demo prüfen.
+4. GPS als Start auswählen, Abruf starten und angezeigte Position überprüfen. Nur bei Übereinstimmung bestätigen.
+5. Bei Fehlern nicht weiter testen; bei normal bedienbarer IHU über Homebrew deinstallieren. 0.1.0 bleibt als vorherige Version verfügbar.
 
 Repository-Validator:
 ```bash
@@ -104,20 +92,7 @@ python src/repo-tool.py check /pfad/zum/repo
 - Homebrew: https://github.com/aaayd/SPAppstore
 
 ## Prüfstand / Einschränkungen
-- Native ARM/Thumb-2-WinCE-Build und PE-/Importprüfung: bestanden.
-- SPAppstore repo-tool check (Manifest, Größe, Paket-Hash): bestanden.
-- JavaScript-Tests mit künstlichen Antwort-Fixtures: Parameter für Pkw+Anhänger,
-  gültige/ungültige Profile, Geocoding, Polyline-Kodierung/Decoding,
-  Map-URL, fehlende Route, kritische Hinweise und Kraftstoffformel: bestanden.
-- Qt 5.15 QML-Modell/Imports: bestanden.
-- Qt6 Desktop-Render und Touch-Test: Freigabe, Profil ändern/bestätigen,
-  Offline-Demo, Abbiegeliste, Verbindung, Schlüssel-Eingabe, HMI-Freigabeverlust:
-  bestanden. Die beigelegten Bilder sind echte Desktop-Test-Screenshots.
-- Kein echter HERE API Key vorhanden: Live-API- und Kartentest nicht durchgeführt.
-  Keine Geräteprüfung an der originalen Qt-5.1-Sensus-IHU. Ob TLS, Speicher,
-  Touch und Vollbild auf dem XC60 laufen, muss im Fahrzeug geprüft werden.
-- Die Homebrew-Basis selbst ist inoffiziell, Installation geschieht auf
-  eigenes Risiko. Keine Volvo-/Qt-Proprietärbibliotheken enthalten.
+Siehe TESTSTATUS.md. Native ARM/WinCE-Buildprüfung, Paketprüfung, JavaScript- und Qt6-Desktop-Tests sind bestanden. Die GPS-Umrechnung wurde am Fahrzeug bereits mit Signal Explorer abgeglichen; die Integration in Caravan Navigator selbst ist noch nicht am Fahrzeug getestet. Kein Live-HERE-Test durchgeführt. Die Homebrew-Basis ist inoffiziell. Es sind keine proprietären Volvo-/Qt-Bibliotheken beigelegt.
 
 ## Quellcode bauen
 Python 3, ziglang, Pillow erforderlich:
@@ -128,6 +103,7 @@ node src/test_logic.js
 Optional UI-Test mit PySide6 (Qt6):
 ```
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python src/test_ui.py
+QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python src/test_gps_ui.py
 ```
 
 Lizenz und Herkunft: LICENSE.md, LICENSE-OpenIHU.txt, src/THIRD-PARTY-upstream.md.

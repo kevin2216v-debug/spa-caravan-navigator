@@ -6,15 +6,27 @@
     {
       "id": "0x000000EA",
       "name": "Caravan Navigator",
-      "version": "0.1.0",
-      "versionCode": 100,
-      "summary": "Gespann-Routenplaner mit HERE, Kartenansicht und Fahrzeugprofil. Testversion im Stand.",
+      "version": "0.2.0",
+      "versionCode": 200,
+      "summary": "Nativer GPS-Startpunkt (Momentaufnahme), HERE-Gespann-Routenplanung im Stand.",
       "author": "SPA Caravan Lab",
-      "url": "packages/0x000000EA-0.1.0.zip",
-      "size": 49864,
-      "sha256": "ef49eb45f52ace916c9df7b45d3163b04e0c17ecea7d63933aac1030a2b2342f",
+      "url": "packages/0x000000EA-0.2.0.zip",
+      "size": 54732,
+      "sha256": "437507aae648657c5d07a9d7192e0b06106fb1b7ca80368e761e471600ca4e2b",
       "ihu": [
         "3.2"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "versionCode": 100,
+          "url": "packages/0x000000EA-0.1.0.zip",
+          "size": 49864,
+          "sha256": "ef49eb45f52ace916c9df7b45d3163b04e0c17ecea7d63933aac1030a2b2342f",
+          "ihu": [
+            "3.2"
+          ]
+        }
       ]
     }
   ]
